@@ -36,14 +36,23 @@
         android:order="1"
         android:title="@string/firmware_version"
         android:summary="@string/summary_placeholder"
-        settings:allowDividerAbove="true"
-        android:fragment="com.android.settings.deviceinfo.firmwareversion.FirmwareVersionSettings"
+        android:selectable="false"
         settings:controller="com.android.settings.deviceinfo.firmwareversion.FirmwareVersionPreferenceController"/>
+
+    <!-- Security patch -->
+    <Preference
+        android:key="security_key"
+        android:order="2"
+        android:title="@string/security_patch"
+        android:summary="@string/summary_placeholder"
+        android:selectable="false"
+        settings:enableCopying="true"
+        settings:controller="com.android.settings.deviceinfo.firmwareversion.SecurityPatchLevelPreferenceController"/>
 
     <!-- Device name -->
     <com.android.settings.widget.ValidatedEditTextPreference
         android:key="device_name"
-        android:order="2"
+        android:order="3"
         android:title="@string/my_device_info_device_name_preference_title"
         settings:allowDividerAbove="true"
         android:summary="@string/summary_placeholder"
@@ -53,7 +62,7 @@
     <!-- Account name -->
     <Preference
         android:key="branded_account"
-        android:order="3"
+        android:order="4"
         android:title="@string/my_device_info_account_preference_title"
         android:summary="@string/summary_placeholder"
         settings:controller="com.android.settings.deviceinfo.BrandedAccountPreferenceController"/>
@@ -61,7 +70,7 @@
     <!-- Build number -->
     <Preference
         android:key="build_number"
-        android:order="4"
+        android:order="5"
         android:title="@string/build_number"
         android:summary="@string/summary_placeholder"
         settings:enableCopying="true"
@@ -70,7 +79,7 @@
     <!-- Legal information -->
     <Preference
         android:key="legal_container"
-        android:order="5"
+        android:order="6"
         android:title="@string/legal_information"
         android:fragment="id.my.atigaproject.atigasettings.LegalSettings"
         settings:allowDividerAbove="true"
@@ -79,7 +88,7 @@
     <!-- Regulatory labels -->
     <Preference
         android:key="regulatory_info"
-        android:order="6"
+        android:order="7"
         android:title="@string/regulatory_labels">
         <intent android:action="android.settings.SHOW_REGULATORY_INFO"/>
     </Preference>
@@ -87,7 +96,7 @@
     <!-- Safety & regulatory manual -->
     <Preference
         android:key="safety_info"
-        android:order="7"
+        android:order="8"
         android:title="@string/safety_and_regulatory_info">
         <intent android:action="android.settings.SHOW_SAFETY_AND_REGULATORY_INFO"/>
     </Preference>
@@ -95,15 +104,14 @@
     <!-- SIM status -->
     <Preference
         android:key="sim_status"
-        android:order="8"
+        android:order="9"
         android:title="@string/sim_status_title"
         settings:keywords="@string/keywords_sim_status"
-        android:summary="@string/summary_placeholder"
-        settings:allowDividerAbove="true"/>
+        android:summary="@string/summary_placeholder" />
 
     <Preference
         android:key="emergency_info"
-        android:order="9"
+        android:order="10"
         android:title="@string/emergency_info_title"
         android:summary="@string/summary_placeholder"
         settings:controller="com.android.settings.accounts.EmergencyInfoPreferenceController"/>
@@ -111,7 +119,7 @@
     <!-- Model & hardware -->
     <Preference
         android:key="device_model"
-        android:order="10"
+        android:order="11"
         android:title="@string/hardware_info"
         settings:keywords="@string/keywords_model_and_hardware"
         android:summary="@string/summary_placeholder"
@@ -121,7 +129,7 @@
     <!-- Connectivity info -->
     <Preference
         android:key="atiga_connectivity_info"
-        android:order="11"
+        android:order="12"
         android:title="@string/atiga_connectivity_info_title"
         android:fragment="id.my.atigaproject.atigasettings.connectivity.ConnectivityInfoFragment"
         settings:allowDividerAbove="true"/>
@@ -129,7 +137,7 @@
     <!-- Device up time -->
     <Preference
         android:key="up_time"
-        android:order="12"
+        android:order="13"
         android:title="@string/status_up_time"
         android:summary="@string/summary_placeholder"
         android:selectable="false"/>
@@ -137,7 +145,7 @@
     <!-- Manual -->
     <Preference
         android:key="manual"
-        android:order="13"
+        android:order="14"
         android:title="@string/manual">
         <intent android:action="android.settings.SHOW_MANUAL"/>
     </Preference>
@@ -145,7 +153,7 @@
     <!-- Device FCC equipment id -->
     <Preference
         android:key="fcc_equipment_id"
-        android:order="14"
+        android:order="15"
         android:title="@string/fcc_equipment_id"
         android:summary="@string/summary_placeholder"/>
 
