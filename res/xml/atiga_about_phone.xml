@@ -106,33 +106,40 @@
         android:fragment="com.android.settings.deviceinfo.firmwareversion.FirmwareVersionSettings"
         settings:controller="com.android.settings.deviceinfo.firmwareversion.FirmwareVersionPreferenceController"/>
 
-    <!--IP address -->
-    <Preference
-        android:key="wifi_ip_address"
+    <!-- Connectivity info -->
+    <PreferenceScreen
+        android:key="atiga_connectivity_info"
         android:order="44"
-        android:title="@string/wifi_ip_address"
-        android:summary="@string/summary_placeholder"
-        android:selectable="false"
-        settings:allowDividerAbove="true"
-        settings:enableCopying="true"/>
+        android:title="@string/atiga_connectivity_info_title"
+        settings:allowDividerAbove="true">
 
-    <!-- Wi-Fi MAC address -->
-    <Preference
-        android:key="wifi_mac_address"
-        android:order="45"
-        android:title="@string/status_wifi_mac_address"
-        android:summary="@string/summary_placeholder"
-        android:selectable="false"
-        settings:enableCopying="true"/>
+        <!--IP address -->
+        <Preference
+            android:key="wifi_ip_address"
+            android:order="1"
+            android:title="@string/wifi_ip_address"
+            android:summary="@string/summary_placeholder"
+            android:selectable="false"
+            settings:enableCopying="true"/>
 
-    <!-- Bluetooth address -->
-    <Preference
-        android:key="bt_address"
-        android:order="46"
-        android:title="@string/status_bt_address"
-        android:summary="@string/summary_placeholder"
-        android:selectable="false"
-        settings:enableCopying="true"/>
+        <!-- Wi-Fi MAC address -->
+        <Preference
+            android:key="wifi_mac_address"
+            android:order="2"
+            android:title="@string/status_wifi_mac_address"
+            android:summary="@string/summary_placeholder"
+            android:selectable="false"
+            settings:enableCopying="true"/>
+
+        <!-- Bluetooth address -->
+        <Preference
+            android:key="bt_address"
+            android:order="3"
+            android:title="@string/status_bt_address"
+            android:summary="@string/summary_placeholder"
+            android:selectable="false"
+            settings:enableCopying="true"/>
+    </PreferenceScreen>
 
     <!-- Device up time -->
     <Preference
