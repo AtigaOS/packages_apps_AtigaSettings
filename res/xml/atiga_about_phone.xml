@@ -45,6 +45,7 @@
         android:key="device_name"
         android:order="2"
         android:title="@string/my_device_info_device_name_preference_title"
+        settings:allowDividerAbove="true"
         android:summary="@string/summary_placeholder"
         settings:controller="com.android.settings.deviceinfo.DeviceNamePreferenceController"
         settings:enableCopying="true"/>
@@ -64,7 +65,6 @@
         android:title="@string/build_number"
         android:summary="@string/summary_placeholder"
         settings:enableCopying="true"
-        settings:allowDividerAbove="true"
         settings:controller="com.android.settings.deviceinfo.BuildNumberPreferenceController"/>
 
     <!-- Legal information -->
@@ -73,6 +73,7 @@
         android:order="5"
         android:title="@string/legal_information"
         android:fragment="id.my.atigaproject.atigasettings.LegalSettings"
+        settings:allowDividerAbove="true"
         settings:searchable="false"/>
 
     <!-- Regulatory labels -->
@@ -105,7 +106,6 @@
         android:order="9"
         android:title="@string/emergency_info_title"
         android:summary="@string/summary_placeholder"
-        settings:allowDividerAbove="true"
         settings:controller="com.android.settings.accounts.EmergencyInfoPreferenceController"/>
 
     <!-- Model & hardware -->
