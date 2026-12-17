@@ -58,7 +58,7 @@
         android:key="legal_container"
         android:order="15"
         android:title="@string/legal_information"
-        android:fragment="com.android.settings.LegalSettings"
+        android:fragment="id.my.atigaproject.atigasettings.LegalSettings"
         settings:allowDividerAbove="true"
         settings:searchable="false"/>
 
