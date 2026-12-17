@@ -21,4 +21,8 @@
 
     <!-- Connectivity info -->
     <string name="atiga_connectivity_info_title">Connectivity info</string>
+
+    <!-- Total RAM / storage -->
+    <string name="atiga_total_ram_title">Total RAM</string>
+    <string name="atiga_total_storage_title">Total internal storage</string>
 </resources>

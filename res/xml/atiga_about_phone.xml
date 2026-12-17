@@ -76,10 +76,59 @@
         settings:enableCopying="true"
         settings:controller="com.android.settings.deviceinfo.BuildNumberPreferenceController"/>
 
+    <!-- Build date -->
+    <Preference
+        android:key="os_build_date"
+        android:order="6"
+        android:title="@*lineageos.platform:string/build_date"
+        android:summary="@string/summary_placeholder"
+        android:selectable="false"
+        settings:enableCopying="true"
+        settings:controller="com.android.settings.deviceinfo.firmwareversion.LineageBuildDatePreferenceController"/>
+
+    <!-- Kernel version -->
+    <Preference
+        android:key="kernel_version"
+        android:order="7"
+        android:title="@string/kernel_version"
+        android:summary="@string/summary_placeholder"
+        android:selectable="false"
+        settings:enableCopying="true"
+        settings:controller="com.android.settings.deviceinfo.firmwareversion.KernelVersionPreferenceController"/>
+
+    <!-- Baseband version -->
+    <Preference
+        android:key="base_band"
+        android:order="8"
+        android:title="@string/baseband_version"
+        android:summary="@string/summary_placeholder"
+        android:selectable="false"
+        settings:enableCopying="true"
+        settings:controller="com.android.settings.deviceinfo.firmwareversion.BasebandVersionPreferenceController"/>
+
+    <!-- Total RAM -->
+    <Preference
+        android:key="atiga_total_ram"
+        android:order="9"
+        android:title="@string/atiga_total_ram_title"
+        android:summary="@string/summary_placeholder"
+        settings:allowDividerAbove="true"
+        android:selectable="false"
+        settings:controller="id.my.atigaproject.atigasettings.deviceinfo.TotalRamPreferenceController"/>
+
+    <!-- Total internal storage -->
+    <Preference
+        android:key="atiga_total_storage"
+        android:order="10"
+        android:title="@string/atiga_total_storage_title"
+        android:summary="@string/summary_placeholder"
+        android:selectable="false"
+        settings:controller="id.my.atigaproject.atigasettings.deviceinfo.TotalStoragePreferenceController"/>
+
     <!-- Legal information -->
     <Preference
         android:key="legal_container"
-        android:order="6"
+        android:order="11"
         android:title="@string/legal_information"
         android:fragment="id.my.atigaproject.atigasettings.LegalSettings"
         settings:allowDividerAbove="true"
@@ -88,7 +137,7 @@
     <!-- Regulatory labels -->
     <Preference
         android:key="regulatory_info"
-        android:order="7"
+        android:order="12"
         android:title="@string/regulatory_labels">
         <intent android:action="android.settings.SHOW_REGULATORY_INFO"/>
     </Preference>
@@ -96,7 +145,7 @@
     <!-- Safety & regulatory manual -->
     <Preference
         android:key="safety_info"
-        android:order="8"
+        android:order="13"
         android:title="@string/safety_and_regulatory_info">
         <intent android:action="android.settings.SHOW_SAFETY_AND_REGULATORY_INFO"/>
     </Preference>
@@ -104,14 +153,14 @@
     <!-- SIM status -->
     <Preference
         android:key="sim_status"
-        android:order="9"
+        android:order="14"
         android:title="@string/sim_status_title"
         settings:keywords="@string/keywords_sim_status"
         android:summary="@string/summary_placeholder" />
 
     <Preference
         android:key="emergency_info"
-        android:order="10"
+        android:order="15"
         android:title="@string/emergency_info_title"
         android:summary="@string/summary_placeholder"
         settings:controller="com.android.settings.accounts.EmergencyInfoPreferenceController"/>
@@ -119,7 +168,7 @@
     <!-- Model & hardware -->
     <Preference
         android:key="device_model"
-        android:order="11"
+        android:order="16"
         android:title="@string/hardware_info"
         settings:keywords="@string/keywords_model_and_hardware"
         android:summary="@string/summary_placeholder"
@@ -129,7 +178,7 @@
     <!-- Connectivity info -->
     <Preference
         android:key="atiga_connectivity_info"
-        android:order="12"
+        android:order="17"
         android:title="@string/atiga_connectivity_info_title"
         android:fragment="id.my.atigaproject.atigasettings.connectivity.ConnectivityInfoFragment"
         settings:allowDividerAbove="true"/>
@@ -137,7 +186,7 @@
     <!-- Device up time -->
     <Preference
         android:key="up_time"
-        android:order="13"
+        android:order="18"
         android:title="@string/status_up_time"
         android:summary="@string/summary_placeholder"
         android:selectable="false"/>
@@ -145,7 +194,7 @@
     <!-- Manual -->
     <Preference
         android:key="manual"
-        android:order="14"
+        android:order="19"
         android:title="@string/manual">
         <intent android:action="android.settings.SHOW_MANUAL"/>
     </Preference>
@@ -153,7 +202,7 @@
     <!-- Device FCC equipment id -->
     <Preference
         android:key="fcc_equipment_id"
-        android:order="15"
+        android:order="20"
         android:title="@string/fcc_equipment_id"
         android:summary="@string/summary_placeholder"/>
 
