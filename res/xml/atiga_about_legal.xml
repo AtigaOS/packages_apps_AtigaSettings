@@ -34,8 +34,11 @@
     <!-- License information -->
     <Preference
         android:key="license"
-        android:title="@string/license_title"
-        settings:controller="com.android.settings.deviceinfo.legal.LicensePreferenceController" />
+        android:title="@string/settings_license_activity_title">
+        <intent
+            android:targetPackage="com.android.settings"
+            android:targetClass="com.android.settings.SettingsLicenseActivity" />
+    </Preference>
 
     <!-- Terms and conditions -->
     <Preference
