@@ -22,6 +22,10 @@
     <!-- Connectivity info -->
     <string name="atiga_connectivity_info_title">Connectivity info</string>
 
+    <!-- Privacy -->
+    <string name="atiga_privacy_title">Privacy</string>
+    <string name="atiga_privacy_summary">Customize your privacy preferences and controls.</string>
+
     <!-- Total RAM / storage -->
     <string name="atiga_total_ram_title">Total RAM</string>
     <string name="atiga_total_storage_title">Total internal storage</string>

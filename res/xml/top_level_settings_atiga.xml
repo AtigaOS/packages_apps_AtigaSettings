@@ -20,4 +20,11 @@
     android:key="top_level_atiga"
     android:title="@string/atiga_title">
 
+    <Preference
+        android:key="atiga_privacy_pref"
+        android:icon="@drawable/ic_privacy_settings"
+        android:title="@string/atiga_privacy_title"
+        android:summary="@string/atiga_privacy_summary"
+        android:fragment="id.my.atigaproject.atigasettings.privacy.PrivacySettings" />
+
 </PreferenceScreen>
