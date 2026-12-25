@@ -33,4 +33,8 @@
     <!-- Total RAM / storage -->
     <string name="atiga_total_ram_title">Total RAM</string>
     <string name="atiga_total_storage_title">Total internal storage</string>
+
+    <!-- Status bar -->
+    <string name="atiga_statusbar_title">Statusbar</string>
+    <string name="atiga_statusbar_summary">Customize status bar appearance and behavior</string>
 </resources>

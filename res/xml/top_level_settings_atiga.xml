@@ -27,4 +27,11 @@
         android:summary="@string/atiga_privacy_summary"
         android:fragment="id.my.atigaproject.atigasettings.privacy.PrivacySettings" />
 
+    <Preference
+        android:key="atiga_statusbar_pref"
+        android:icon="@drawable/ic_statusbar_settings"
+        android:title="@string/atiga_statusbar_title"
+        android:summary="@string/atiga_statusbar_summary"
+        android:fragment="id.my.atigaproject.atigasettings.statusbar.StatusBarSettings" />
+
 </PreferenceScreen>
