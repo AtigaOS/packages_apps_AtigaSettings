@@ -32,8 +32,10 @@ public class StatusBarSettings extends SettingsPreferenceFragment
 
     private static final String KEY_BATTERY_MONITOR =
             Settings.System.BATTERY_MONITOR_NOTIFICATION;
+    private static final String KEY_SIDE_PULLDOWN = Settings.System.STATUS_BAR_SIDE_PULLDOWN;
 
     private SwitchPreference mBatteryMonitor;
+    private SwitchPreference mSidePulldown;
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -49,12 +51,20 @@ public class StatusBarSettings extends SettingsPreferenceFragment
                     resolver, KEY_BATTERY_MONITOR, 0, UserHandle.USER_CURRENT) != 0);
             mBatteryMonitor.setOnPreferenceChangeListener(this);
         }
+
+        mSidePulldown = (SwitchPreference) findPreference(KEY_SIDE_PULLDOWN);
+        if (mSidePulldown != null) {
+            mSidePulldown.setChecked(Settings.System.getIntForUser(
+                    resolver, KEY_SIDE_PULLDOWN, 0, UserHandle.USER_CURRENT) != 0);
+            mSidePulldown.setOnPreferenceChangeListener(this);
+        }
     }
 
     @Override
     public boolean onPreferenceChange(Preference preference, Object newValue) {
-        if (KEY_BATTERY_MONITOR.equals(preference.getKey())) {
-            Settings.System.putIntForUser(getContentResolver(), KEY_BATTERY_MONITOR,
+        final String key = preference.getKey();
+        if (KEY_BATTERY_MONITOR.equals(key) || KEY_SIDE_PULLDOWN.equals(key)) {
+            Settings.System.putIntForUser(getContentResolver(), key,
                     (Boolean) newValue ? 1 : 0, UserHandle.USER_CURRENT);
             return true;
         }

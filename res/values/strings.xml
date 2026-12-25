@@ -70,6 +70,10 @@
     <string name="atiga_battery_monitor_notification_title">Battery monitor notification</string>
     <string name="atiga_battery_monitor_notification_summary">Show ongoing notification with battery percentage and usage stats</string>
 
+    <!-- Side pulldown -->
+    <string name="atiga_side_pulldown_title">Separate QS and notifications swipe</string>
+    <string name="atiga_side_pulldown_summary">Swipe down on the left for notifications, on the right for quick settings</string>
+
     <!-- Status bar logo -->
     <string name="atiga_status_bar_logo_title">Status bar logo</string>
     <string name="atiga_status_bar_logo_summary">Display the AtigaOS logo in the status bar</string>
