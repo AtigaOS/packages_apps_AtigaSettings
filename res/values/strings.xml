@@ -37,8 +37,8 @@
     <string name="atiga_pixel_props_json_summary">Choose the JSON file used for device spoofing</string>
 
     <!-- Total RAM / storage -->
-    <string name="atiga_total_ram_title">Total RAM</string>
-    <string name="atiga_total_storage_title">Total internal storage</string>
+    <string name="atiga_total_ram_title">RAM</string>
+    <string name="atiga_total_storage_title">Storage</string>
 
     <!-- About phone -->
     <string name="atiga_build_date_title">Build date</string>

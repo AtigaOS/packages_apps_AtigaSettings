@@ -26,6 +26,8 @@ import android.os.Bundle;
 import android.os.UserManager;
 import android.view.View;
 
+import androidx.preference.PreferenceScreen;
+
 import com.android.settings.R;
 import com.android.settings.Utils;
 import com.android.settings.dashboard.DashboardFragment;
@@ -51,6 +53,7 @@ public class MyDeviceInfoFragment extends DashboardFragment
 
     private static final String LOG_TAG = "AtigaAboutPhone";
     private static final String KEY_MY_DEVICE_INFO_HEADER = "my_device_info_header";
+    private static final String KEY_ABOUT_INFO_CARD = "atiga_about_info_card";
 
     private BuildNumberPreferenceController mBuildNumberPreferenceController;
 
@@ -76,6 +79,12 @@ public class MyDeviceInfoFragment extends DashboardFragment
     public void onStart() {
         super.onStart();
         initHeader();
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        refreshAboutInfoCard();
     }
 
     @Override
@@ -158,5 +167,17 @@ public class MyDeviceInfoFragment extends DashboardFragment
     public void onSetDeviceNameConfirm(boolean confirm) {
         final DeviceNamePreferenceController controller = use(DeviceNamePreferenceController.class);
         controller.updateDeviceName(confirm);
+        refreshAboutInfoCard();
+    }
+
+    private void refreshAboutInfoCard() {
+        final PreferenceScreen screen = getPreferenceScreen();
+        if (screen == null) {
+            return;
+        }
+        final AboutInfoCardPreference card = screen.findPreference(KEY_ABOUT_INFO_CARD);
+        if (card != null) {
+            card.refresh();
+        }
     }
 }
