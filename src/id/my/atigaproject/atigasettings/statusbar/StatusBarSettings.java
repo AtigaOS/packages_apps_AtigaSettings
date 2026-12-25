@@ -15,18 +15,50 @@
  */
 package id.my.atigaproject.atigasettings.statusbar;
 
+import android.content.ContentResolver;
 import android.os.Bundle;
+import android.os.UserHandle;
+import android.provider.Settings;
+
+import androidx.preference.Preference;
+import androidx.preference.SwitchPreference;
 
 import com.android.internal.logging.nano.MetricsProto;
 import com.android.settings.R;
 import com.android.settings.SettingsPreferenceFragment;
 
-public class StatusBarSettings extends SettingsPreferenceFragment {
+public class StatusBarSettings extends SettingsPreferenceFragment
+        implements Preference.OnPreferenceChangeListener {
+
+    private static final String KEY_BATTERY_MONITOR =
+            Settings.System.BATTERY_MONITOR_NOTIFICATION;
+
+    private SwitchPreference mBatteryMonitor;
+
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
         addPreferencesFromResource(R.xml.top_level_statusbar_settings);
+
+        final ContentResolver resolver = getContentResolver();
+
+        mBatteryMonitor = (SwitchPreference) findPreference(KEY_BATTERY_MONITOR);
+        if (mBatteryMonitor != null) {
+            mBatteryMonitor.setChecked(Settings.System.getIntForUser(
+                    resolver, KEY_BATTERY_MONITOR, 0, UserHandle.USER_CURRENT) != 0);
+            mBatteryMonitor.setOnPreferenceChangeListener(this);
+        }
+    }
+
+    @Override
+    public boolean onPreferenceChange(Preference preference, Object newValue) {
+        if (KEY_BATTERY_MONITOR.equals(preference.getKey())) {
+            Settings.System.putIntForUser(getContentResolver(), KEY_BATTERY_MONITOR,
+                    (Boolean) newValue ? 1 : 0, UserHandle.USER_CURRENT);
+            return true;
+        }
+        return false;
     }
 
     @Override

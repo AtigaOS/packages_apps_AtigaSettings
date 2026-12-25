@@ -42,4 +42,11 @@
         android:summary="@string/atiga_battery_bar_summary"
         android:fragment="id.my.atigaproject.atigasettings.statusbar.batterybar.BatteryBar" />
 
+    <SwitchPreference
+        android:key="battery_monitor_notification"
+        android:title="@string/atiga_battery_monitor_notification_title"
+        android:summary="@string/atiga_battery_monitor_notification_summary"
+        android:defaultValue="false"
+        android:persistent="false" />
+
 </PreferenceScreen>
