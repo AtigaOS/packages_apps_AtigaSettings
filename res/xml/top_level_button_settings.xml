@@ -19,4 +19,9 @@
         android:key="button_settings"
         android:title="@string/atiga_buttons_title">
 
+    <Preference
+        android:key="power_menu"
+        android:title="@string/atiga_power_menu_title"
+        android:fragment="id.my.atigaproject.atigasettings.input.power.PowerMenuActions" />
+
 </PreferenceScreen>
