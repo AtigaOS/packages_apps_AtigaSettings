@@ -47,6 +47,12 @@
     <string name="atiga_statusbar_title">Statusbar</string>
     <string name="atiga_statusbar_summary">Customize status bar appearance and behavior</string>
 
+    <!-- Status bar logo -->
+    <string name="atiga_status_bar_logo_title">Status bar logo</string>
+    <string name="atiga_status_bar_logo_summary">Display the AtigaOS logo in the status bar</string>
+    <string name="atiga_status_bar_logo_enable_title">Show status bar logo</string>
+    <string name="atiga_status_bar_logo_enable_summary">Display the AtigaOS logo in the status bar</string>
+
     <!-- Network traffic -->
     <string name="atiga_network_traffic_title">Network traffic monitor</string>
     <string name="atiga_network_traffic_summary">Display network traffic activity in the status bar</string>
