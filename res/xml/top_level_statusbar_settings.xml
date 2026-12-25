@@ -21,4 +21,11 @@
     android:key="status_bar_settings"
     android:title="@string/atiga_statusbar_title">
 
+    <Preference
+        android:key="atiga_network_traffic_pref"
+        android:icon="@drawable/ic_network_traffic"
+        android:title="@string/atiga_network_traffic_title"
+        android:summary="@string/atiga_network_traffic_summary"
+        android:fragment="id.my.atigaproject.atigasettings.statusbar.network.NetworkTrafficSettings" />
+
 </PreferenceScreen>

@@ -37,4 +37,22 @@
     <!-- Status bar -->
     <string name="atiga_statusbar_title">Statusbar</string>
     <string name="atiga_statusbar_summary">Customize status bar appearance and behavior</string>
+
+    <!-- Network traffic -->
+    <string name="atiga_network_traffic_title">Network traffic monitor</string>
+    <string name="atiga_network_traffic_summary">Display network traffic activity in the status bar</string>
+    <string name="atiga_network_traffic_mode_title">Display mode</string>
+    <string name="atiga_network_traffic_mode_disabled">Disabled</string>
+    <string name="atiga_network_traffic_mode_upstream">Upstream only</string>
+    <string name="atiga_network_traffic_mode_downstream">Downstream only</string>
+    <string name="atiga_network_traffic_mode_both">Upstream and downstream</string>
+    <string name="atiga_network_traffic_autohide_title">Auto hide</string>
+    <string name="atiga_network_traffic_autohide_summary">Hide indicator when there is no traffic</string>
+    <string name="atiga_network_traffic_units_title">Units</string>
+    <string name="atiga_network_traffic_show_units_title">Show units</string>
+    <string name="atiga_network_traffic_show_units_summary">Display measurement units next to traffic speed</string>
+    <string name="kilobitspersecond_short">kb/s</string>
+    <string name="megabitspersecond_short">Mb/s</string>
+    <string name="kilobytespersecond_short">kB/s</string>
+    <string name="megabytespersecond_short">MB/s</string>
 </resources>
