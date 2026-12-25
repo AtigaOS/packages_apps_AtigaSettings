@@ -35,4 +35,11 @@
         android:summary="@string/atiga_status_bar_logo_summary"
         android:fragment="id.my.atigaproject.atigasettings.statusbar.logo.StatusBarLogoSettings" />
 
+    <Preference
+        android:key="atiga_battery_bar_pref"
+        android:icon="@drawable/ic_battery_bar"
+        android:title="@string/atiga_battery_bar_title"
+        android:summary="@string/atiga_battery_bar_summary"
+        android:fragment="id.my.atigaproject.atigasettings.statusbar.batterybar.BatteryBar" />
+
 </PreferenceScreen>
