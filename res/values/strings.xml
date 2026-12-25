@@ -27,6 +27,8 @@
     <string name="atiga_privacy_summary">Customize your privacy preferences and controls.</string>
     <string name="atiga_privacy_spoofing_title">Device Spoofing</string>
     <string name="atiga_privacy_spoofing_summary">Customize device identity and spoof device properties.</string>
+    <string name="atiga_pixel_props_title">Pixel device spoofing</string>
+    <string name="atiga_pixel_props_summary">Spoof device identity as Pixel for supported Google apps</string>
 
     <!-- Total RAM / storage -->
     <string name="atiga_total_ram_title">Total RAM</string>

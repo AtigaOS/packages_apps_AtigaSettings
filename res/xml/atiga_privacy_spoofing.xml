@@ -19,4 +19,10 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:settings="http://schemas.android.com/apk/res/com.android.settings">
 
+    <SwitchPreference
+        android:key="atiga_pixel_props"
+        android:title="@string/atiga_pixel_props_title"
+        android:summary="@string/atiga_pixel_props_summary"
+        android:defaultValue="true" />
+
 </PreferenceScreen>
