@@ -80,11 +80,11 @@
     <Preference
         android:key="os_build_date"
         android:order="6"
-        android:title="@*lineageos.platform:string/build_date"
+        android:title="@string/atiga_build_date_title"
         android:summary="@string/summary_placeholder"
         android:selectable="false"
         settings:enableCopying="true"
-        settings:controller="com.android.settings.deviceinfo.firmwareversion.LineageBuildDatePreferenceController"/>
+        settings:controller="id.my.atigaproject.atigasettings.deviceinfo.BuildDatePreferenceController"/>
 
     <!-- Kernel version -->
     <Preference
