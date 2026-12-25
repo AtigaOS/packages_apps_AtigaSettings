@@ -21,6 +21,13 @@
     android:title="@string/atiga_title">
 
     <Preference
+        android:key="atiga_buttons_pref"
+        android:icon="@drawable/ic_buttons_settings"
+        android:title="@string/atiga_buttons_title"
+        android:summary="@string/atiga_buttons_summary"
+        android:fragment="id.my.atigaproject.atigasettings.input.ButtonSettings" />
+
+    <Preference
         android:key="atiga_privacy_pref"
         android:icon="@drawable/ic_privacy_settings"
         android:title="@string/atiga_privacy_title"

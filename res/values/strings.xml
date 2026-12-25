@@ -19,6 +19,10 @@
     <string name="atiga_title">AtigaSettings</string>
     <string name="atiga_summary">AtigaOS customization features</string>
 
+    <!-- Buttons -->
+    <string name="atiga_buttons_title">Buttons</string>
+    <string name="atiga_buttons_summary">Button settings extra</string>
+
     <!-- Connectivity info -->
     <string name="atiga_connectivity_info_title">Connectivity info</string>
 
