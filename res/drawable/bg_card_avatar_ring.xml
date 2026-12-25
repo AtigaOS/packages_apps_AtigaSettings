@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ring-only variant of bg_user_avatar, drawn as the avatar foreground so the
+     photo can fill the whole oval without being inset by padding. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="oval">
+    <solid android:color="#00000000" />
+    <stroke android:width="2dp" android:color="#CCFFFFFF" />
+</shape>
