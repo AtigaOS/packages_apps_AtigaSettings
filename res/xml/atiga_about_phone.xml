@@ -34,12 +34,14 @@
     <id.my.atigaproject.atigasettings.deviceinfo.aboutphone.AboutVersionsPreference
         android:key="atiga_about_versions"
         android:order="1"
+        settings:allowDividerBelow="false"
         settings:searchable="false"/>
 
     <!-- Device info card -->
     <id.my.atigaproject.atigasettings.deviceinfo.aboutphone.AboutInfoCardPreference
         android:key="atiga_about_info_card"
-        android:order="2">
+        android:order="2"
+        settings:allowDividerAbove="false">
 
         <!-- Device name -->
         <com.android.settings.widget.ValidatedEditTextPreference
