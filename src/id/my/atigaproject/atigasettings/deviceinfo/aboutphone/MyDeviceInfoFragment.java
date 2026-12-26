@@ -37,12 +37,12 @@ import com.android.settings.deviceinfo.FccEquipmentIdPreferenceController;
 import com.android.settings.deviceinfo.ManualPreferenceController;
 import com.android.settings.deviceinfo.RegulatoryInfoPreferenceController;
 import com.android.settings.deviceinfo.SafetyInfoPreferenceController;
-import com.android.settings.deviceinfo.UptimePreferenceController;
 import com.android.settings.widget.EntityHeaderController;
 import com.android.settingslib.core.AbstractPreferenceController;
 import com.android.settingslib.core.lifecycle.Lifecycle;
 import com.android.settingslib.widget.LayoutPreference;
 
+import id.my.atigaproject.atigasettings.deviceinfo.UptimePreferenceController;
 import id.my.atigaproject.atigasettings.deviceinfo.simstatus.SimStatusPreferenceController;
 
 import java.util.ArrayList;
@@ -54,6 +54,7 @@ public class MyDeviceInfoFragment extends DashboardFragment
     private static final String LOG_TAG = "AtigaAboutPhone";
     private static final String KEY_MY_DEVICE_INFO_HEADER = "my_device_info_header";
     private static final String KEY_ABOUT_INFO_CARD = "atiga_about_info_card";
+    private static final String KEY_ABOUT_UPTIME_CARD = "atiga_about_uptime_card";
 
     private BuildNumberPreferenceController mBuildNumberPreferenceController;
 
@@ -175,9 +176,13 @@ public class MyDeviceInfoFragment extends DashboardFragment
         if (screen == null) {
             return;
         }
-        final AboutInfoCardPreference card = screen.findPreference(KEY_ABOUT_INFO_CARD);
-        if (card != null) {
-            card.refresh();
+        final AboutInfoCardPreference infoCard = screen.findPreference(KEY_ABOUT_INFO_CARD);
+        if (infoCard != null) {
+            infoCard.refresh();
+        }
+        final AboutInfoCardPreference uptimeCard = screen.findPreference(KEY_ABOUT_UPTIME_CARD);
+        if (uptimeCard != null) {
+            uptimeCard.refresh();
         }
     }
 }

@@ -220,23 +220,30 @@
             android:summary="@string/summary_placeholder"/>
     </id.my.atigaproject.atigasettings.deviceinfo.aboutphone.AboutInfoCardPreference>
 
-    <!-- Device up time -->
-    <Preference
-        android:key="up_time"
+    <!-- Up time & deep sleep card -->
+    <id.my.atigaproject.atigasettings.deviceinfo.aboutphone.AboutInfoCardPreference
+        android:key="atiga_about_uptime_card"
         android:order="14"
-        android:icon="@drawable/ic_timelapse"
-        android:title="@string/status_up_time"
-        android:summary="@string/summary_placeholder"
-        android:selectable="false"/>
+        android:selectable="false">
 
-    <!-- Deep sleep -->
-    <Preference
-        android:key="deep_sleep"
-        android:order="15"
-        android:icon="@drawable/ic_settings_adaptive_sleep"
-        android:title="@string/atiga_deep_sleep_title"
-        android:summary="@string/summary_placeholder"
-        android:selectable="false"
-        settings:controller="id.my.atigaproject.atigasettings.deviceinfo.DeepSleepPreferenceController"/>
+        <!-- Device up time -->
+        <Preference
+            android:key="up_time"
+            android:order="15"
+            android:icon="@drawable/ic_timelapse"
+            android:title="@string/status_up_time"
+            android:summary="@string/summary_placeholder"
+            android:selectable="false"/>
+
+        <!-- Deep sleep -->
+        <Preference
+            android:key="deep_sleep"
+            android:order="16"
+            android:icon="@drawable/ic_settings_adaptive_sleep"
+            android:title="@string/atiga_deep_sleep_title"
+            android:summary="@string/summary_placeholder"
+            android:selectable="false"
+            settings:controller="id.my.atigaproject.atigasettings.deviceinfo.DeepSleepPreferenceController"/>
+    </id.my.atigaproject.atigasettings.deviceinfo.aboutphone.AboutInfoCardPreference>
 
 </PreferenceScreen>
