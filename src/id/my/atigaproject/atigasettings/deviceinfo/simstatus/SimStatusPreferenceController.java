@@ -76,6 +76,7 @@ public class SimStatusPreferenceController extends
             final Preference multiSimPreference = createNewPreference(screen.getContext());
             multiSimPreference.setOrder(simStatusOrder + simSlotNumber);
             multiSimPreference.setKey(KEY_SIM_STATUS + simSlotNumber);
+            multiSimPreference.setIcon(preference.getIcon());
             final PreferenceGroup parent = preference.getParent();
             if (parent != null) {
                 parent.addPreference(multiSimPreference);

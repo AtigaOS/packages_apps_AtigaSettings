@@ -154,6 +154,7 @@
         <Preference
             android:key="legal_container"
             android:order="14"
+            android:icon="@drawable/ic_info_outline_24dp"
             android:title="@string/legal_information"
             android:fragment="id.my.atigaproject.atigasettings.LegalSettings"
             settings:searchable="false"/>
@@ -162,6 +163,7 @@
         <Preference
             android:key="regulatory_info"
             android:order="15"
+            android:icon="@drawable/ic_perm_device_information_green_24dp"
             android:title="@string/regulatory_labels">
             <intent android:action="android.settings.SHOW_REGULATORY_INFO"/>
         </Preference>
@@ -170,6 +172,7 @@
         <Preference
             android:key="safety_info"
             android:order="16"
+            android:icon="@drawable/ic_settings_security"
             android:title="@string/safety_and_regulatory_info">
             <intent android:action="android.settings.SHOW_SAFETY_AND_REGULATORY_INFO"/>
         </Preference>
@@ -178,6 +181,7 @@
         <Preference
             android:key="sim_status"
             android:order="17"
+            android:icon="@drawable/ic_settings_sim"
             android:title="@string/sim_status_title"
             settings:keywords="@string/keywords_sim_status"
             android:summary="@string/summary_placeholder" />
@@ -185,6 +189,7 @@
         <Preference
             android:key="emergency_info"
             android:order="19"
+            android:icon="@drawable/ic_call_24dp"
             android:title="@string/emergency_info_title"
             android:summary="@string/summary_placeholder"
             settings:controller="com.android.settings.accounts.EmergencyInfoPreferenceController"/>
@@ -193,6 +198,7 @@
         <Preference
             android:key="atiga_connectivity_info"
             android:order="20"
+            android:icon="@drawable/ic_settings_wireless"
             android:title="@string/atiga_connectivity_info_title"
             android:fragment="id.my.atigaproject.atigasettings.connectivity.ConnectivityInfoFragment"/>
 
@@ -200,6 +206,7 @@
         <Preference
             android:key="up_time"
             android:order="21"
+            android:icon="@drawable/ic_timelapse"
             android:title="@string/status_up_time"
             android:summary="@string/summary_placeholder"
             android:selectable="false"/>
@@ -208,6 +215,7 @@
         <Preference
             android:key="manual"
             android:order="22"
+            android:icon="@drawable/ic_help"
             android:title="@string/manual">
             <intent android:action="android.settings.SHOW_MANUAL"/>
         </Preference>
@@ -216,6 +224,7 @@
         <Preference
             android:key="fcc_equipment_id"
             android:order="23"
+            android:icon="@drawable/ic_phone_info"
             android:title="@string/fcc_equipment_id"
             android:summary="@string/summary_placeholder"/>
     </id.my.atigaproject.atigasettings.deviceinfo.aboutphone.AboutInfoCardPreference>
