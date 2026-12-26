@@ -202,15 +202,6 @@
             android:title="@string/atiga_connectivity_info_title"
             android:fragment="id.my.atigaproject.atigasettings.connectivity.ConnectivityInfoFragment"/>
 
-        <!-- Device up time -->
-        <Preference
-            android:key="up_time"
-            android:order="21"
-            android:icon="@drawable/ic_timelapse"
-            android:title="@string/status_up_time"
-            android:summary="@string/summary_placeholder"
-            android:selectable="false"/>
-
         <!-- Manual -->
         <Preference
             android:key="manual"
@@ -228,5 +219,14 @@
             android:title="@string/fcc_equipment_id"
             android:summary="@string/summary_placeholder"/>
     </id.my.atigaproject.atigasettings.deviceinfo.aboutphone.AboutInfoCardPreference>
+
+    <!-- Device up time -->
+    <Preference
+        android:key="up_time"
+        android:order="14"
+        android:icon="@drawable/ic_timelapse"
+        android:title="@string/status_up_time"
+        android:summary="@string/summary_placeholder"
+        android:selectable="false"/>
 
 </PreferenceScreen>
