@@ -25,6 +25,7 @@ import android.telephony.TelephonyManager;
 import androidx.annotation.VisibleForTesting;
 import androidx.fragment.app.Fragment;
 import androidx.preference.Preference;
+import androidx.preference.PreferenceGroup;
 import androidx.preference.PreferenceScreen;
 
 import com.android.settings.R;
@@ -75,7 +76,12 @@ public class SimStatusPreferenceController extends
             final Preference multiSimPreference = createNewPreference(screen.getContext());
             multiSimPreference.setOrder(simStatusOrder + simSlotNumber);
             multiSimPreference.setKey(KEY_SIM_STATUS + simSlotNumber);
-            screen.addPreference(multiSimPreference);
+            final PreferenceGroup parent = preference.getParent();
+            if (parent != null) {
+                parent.addPreference(multiSimPreference);
+            } else {
+                screen.addPreference(multiSimPreference);
+            }
             mPreferenceList.add(multiSimPreference);
         }
     }
