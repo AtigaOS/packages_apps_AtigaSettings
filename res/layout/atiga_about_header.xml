@@ -29,12 +29,13 @@
             android:textSize="40dp" />
 
         <TextView
+            android:id="@+id/atiga_version_release"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:fontFamily="@font/fifa_welcome"
             android:includeFontPadding="false"
             android:text="Quercia"
             android:textColor="?android:attr/textColorSecondary"
-            android:textSize="24dp" />
+            android:textSize="18dp" />
     </LinearLayout>
 </LinearLayout>

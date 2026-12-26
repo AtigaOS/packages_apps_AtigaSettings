@@ -23,8 +23,11 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.pm.UserInfo;
 import android.os.Bundle;
+import android.os.SystemProperties;
 import android.os.UserManager;
+import android.text.TextUtils;
 import android.view.View;
+import android.widget.TextView;
 
 import androidx.preference.PreferenceScreen;
 
@@ -47,14 +50,21 @@ import id.my.atigaproject.atigasettings.deviceinfo.simstatus.SimStatusPreference
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class MyDeviceInfoFragment extends DashboardFragment
         implements DeviceNamePreferenceController.DeviceNamePreferenceHost {
 
     private static final String LOG_TAG = "AtigaAboutPhone";
     private static final String KEY_MY_DEVICE_INFO_HEADER = "my_device_info_header";
+    private static final String KEY_ABOUT_HEADER = "atiga_about_header";
     private static final String KEY_ABOUT_INFO_CARD = "atiga_about_info_card";
     private static final String KEY_ABOUT_UPTIME_CARD = "atiga_about_uptime_card";
+
+    private static final String PROP_VERSION = "id.my.atigaos.version";
+    private static final String PROP_VERSION_DISPLAY = "id.my.atigaos.version.display";
+    private static final Pattern VERSION_RELEASE_PATTERN = Pattern.compile("_r(\\d+)$");
 
     private BuildNumberPreferenceController mBuildNumberPreferenceController;
 
@@ -80,6 +90,7 @@ public class MyDeviceInfoFragment extends DashboardFragment
     public void onStart() {
         super.onStart();
         initHeader();
+        updateAboutHeader();
     }
 
     @Override
@@ -121,6 +132,43 @@ public class MyDeviceInfoFragment extends DashboardFragment
             return;
         }
         super.onActivityResult(requestCode, resultCode, data);
+    }
+
+    private void updateAboutHeader() {
+        final PreferenceScreen screen = getPreferenceScreen();
+        if (screen == null) {
+            return;
+        }
+        final LayoutPreference header = screen.findPreference(KEY_ABOUT_HEADER);
+        if (header == null) {
+            return;
+        }
+        final TextView versionView = header.findViewById(R.id.atiga_version_release);
+        if (versionView == null) {
+            return;
+        }
+        final String version = SystemProperties.get(PROP_VERSION, "");
+        final String release = parseRelease(SystemProperties.get(PROP_VERSION_DISPLAY, ""));
+        final String text;
+        if (!TextUtils.isEmpty(version) && !TextUtils.isEmpty(release)) {
+            text = version + " " + release;
+        } else if (!TextUtils.isEmpty(version)) {
+            text = version;
+        } else {
+            text = release;
+        }
+        versionView.setText(text);
+    }
+
+    private static String parseRelease(String display) {
+        if (TextUtils.isEmpty(display)) {
+            return "";
+        }
+        final Matcher matcher = VERSION_RELEASE_PATTERN.matcher(display);
+        if (!matcher.find()) {
+            return "";
+        }
+        return "Release " + matcher.group(1);
     }
 
     private void initHeader() {
