@@ -35,6 +35,8 @@ import com.android.settingslib.core.lifecycle.LifecycleObserver;
 import com.android.settingslib.core.lifecycle.events.OnStart;
 import com.android.settingslib.core.lifecycle.events.OnStop;
 
+import id.my.atigaproject.atigasettings.deviceinfo.aboutphone.AboutInfoCardPreference;
+
 public class UptimePreferenceController extends AbstractPreferenceController
         implements PreferenceControllerMixin, LifecycleObserver, OnStart, OnStop {
 
@@ -93,8 +95,8 @@ public class UptimePreferenceController extends AbstractPreferenceController
         }
         mUptime.setSummary(DateUtils.formatElapsedTime(SystemClock.elapsedRealtime() / 1000));
         final PreferenceGroup parent = mUptime.getParent();
-        if (parent != null) {
-            parent.notifyChanged();
+        if (parent instanceof AboutInfoCardPreference) {
+            ((AboutInfoCardPreference) parent).refresh();
         }
     }
 }
