@@ -47,6 +47,15 @@
             android:textAlignment="viewEnd"
             android:textColor="#B3FFFFFF"
             android:textSize="13sp" />
+
+        <ImageView
+            android:id="@+id/atiga_info_chevron"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_marginStart="12dp"
+            android:contentDescription="@null"
+            android:src="@drawable/ic_atiga_chevron_circle"
+            android:visibility="gone" />
     </LinearLayout>
 
     <View

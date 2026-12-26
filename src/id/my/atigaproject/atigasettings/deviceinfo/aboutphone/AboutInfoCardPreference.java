@@ -34,7 +34,21 @@ import androidx.preference.PreferenceViewHolder;
 
 import com.android.settings.R;
 
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.Set;
+
 public class AboutInfoCardPreference extends PreferenceGroup {
+
+    private static final Set<String> CHEVRON_KEYS = new HashSet<>(Arrays.asList(
+            "legal_container",
+            "regulatory_info",
+            "safety_info",
+            "sim_status",
+            "emergency_info",
+            "atiga_connectivity_info",
+            "manual",
+            "fcc_equipment_id"));
 
     public AboutInfoCardPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
@@ -94,13 +108,23 @@ public class AboutInfoCardPreference extends PreferenceGroup {
         final TextView titleView = (TextView) row.findViewById(R.id.atiga_info_title);
         titleView.setText(preference.getTitle());
 
+        final String key = preference.getKey();
+        final boolean showChevron = key != null
+                && (CHEVRON_KEYS.contains(key) || key.startsWith("sim_status"));
         final TextView summaryView = (TextView) row.findViewById(R.id.atiga_info_summary);
+        final ImageView chevronView = (ImageView) row.findViewById(R.id.atiga_info_chevron);
         final CharSequence summary = preference.getSummary();
-        if (TextUtils.isEmpty(summary)) {
+        if (showChevron) {
+            chevronView.setVisibility(View.VISIBLE);
             summaryView.setVisibility(View.GONE);
         } else {
-            summaryView.setVisibility(View.VISIBLE);
-            summaryView.setText(summary);
+            chevronView.setVisibility(View.GONE);
+            if (TextUtils.isEmpty(summary)) {
+                summaryView.setVisibility(View.GONE);
+            } else {
+                summaryView.setVisibility(View.VISIBLE);
+                summaryView.setText(summary);
+            }
         }
 
         final View content = row.findViewById(R.id.atiga_info_row);
