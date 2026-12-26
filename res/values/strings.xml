@@ -42,6 +42,7 @@
 
     <!-- About phone -->
     <string name="atiga_build_date_title">Build date</string>
+    <string name="atiga_deep_sleep_title">Deep sleep</string>
 
     <!-- Status bar -->
     <string name="atiga_statusbar_title">Statusbar</string>

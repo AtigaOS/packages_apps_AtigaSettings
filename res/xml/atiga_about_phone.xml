@@ -229,4 +229,14 @@
         android:summary="@string/summary_placeholder"
         android:selectable="false"/>
 
+    <!-- Deep sleep -->
+    <Preference
+        android:key="deep_sleep"
+        android:order="15"
+        android:icon="@drawable/ic_settings_adaptive_sleep"
+        android:title="@string/atiga_deep_sleep_title"
+        android:summary="@string/summary_placeholder"
+        android:selectable="false"
+        settings:controller="id.my.atigaproject.atigasettings.deviceinfo.DeepSleepPreferenceController"/>
+
 </PreferenceScreen>
