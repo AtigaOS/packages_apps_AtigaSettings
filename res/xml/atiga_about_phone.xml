@@ -126,7 +126,7 @@
         <!-- Total RAM -->
         <Preference
             android:key="atiga_total_ram"
-            android:order="10"
+            android:order="11"
             android:icon="@drawable/ic_settings_memory"
             android:title="@string/atiga_total_ram_title"
             android:summary="@string/summary_placeholder"
@@ -136,7 +136,7 @@
         <!-- Total internal storage -->
         <Preference
             android:key="atiga_total_storage"
-            android:order="11"
+            android:order="12"
             android:icon="@drawable/ic_storage"
             android:title="@string/atiga_total_storage_title"
             android:summary="@string/summary_placeholder"
@@ -147,13 +147,13 @@
     <!-- Legal & device info card -->
     <id.my.atigaproject.atigasettings.deviceinfo.aboutphone.AboutInfoCardPreference
         android:key="atiga_about_legal_card"
-        android:order="12"
+        android:order="13"
         android:selectable="false">
 
         <!-- Legal information -->
         <Preference
             android:key="legal_container"
-            android:order="12"
+            android:order="14"
             android:title="@string/legal_information"
             android:fragment="id.my.atigaproject.atigasettings.LegalSettings"
             settings:searchable="false"/>
@@ -161,7 +161,7 @@
         <!-- Regulatory labels -->
         <Preference
             android:key="regulatory_info"
-            android:order="13"
+            android:order="15"
             android:title="@string/regulatory_labels">
             <intent android:action="android.settings.SHOW_REGULATORY_INFO"/>
         </Preference>
@@ -169,7 +169,7 @@
         <!-- Safety & regulatory manual -->
         <Preference
             android:key="safety_info"
-            android:order="14"
+            android:order="16"
             android:title="@string/safety_and_regulatory_info">
             <intent android:action="android.settings.SHOW_SAFETY_AND_REGULATORY_INFO"/>
         </Preference>
@@ -177,14 +177,14 @@
         <!-- SIM status -->
         <Preference
             android:key="sim_status"
-            android:order="15"
+            android:order="17"
             android:title="@string/sim_status_title"
             settings:keywords="@string/keywords_sim_status"
             android:summary="@string/summary_placeholder" />
 
         <Preference
             android:key="emergency_info"
-            android:order="17"
+            android:order="19"
             android:title="@string/emergency_info_title"
             android:summary="@string/summary_placeholder"
             settings:controller="com.android.settings.accounts.EmergencyInfoPreferenceController"/>
@@ -192,14 +192,14 @@
         <!-- Connectivity info -->
         <Preference
             android:key="atiga_connectivity_info"
-            android:order="18"
+            android:order="20"
             android:title="@string/atiga_connectivity_info_title"
             android:fragment="id.my.atigaproject.atigasettings.connectivity.ConnectivityInfoFragment"/>
 
         <!-- Device up time -->
         <Preference
             android:key="up_time"
-            android:order="19"
+            android:order="21"
             android:title="@string/status_up_time"
             android:summary="@string/summary_placeholder"
             android:selectable="false"/>
@@ -207,7 +207,7 @@
         <!-- Manual -->
         <Preference
             android:key="manual"
-            android:order="20"
+            android:order="22"
             android:title="@string/manual">
             <intent android:action="android.settings.SHOW_MANUAL"/>
         </Preference>
@@ -215,7 +215,7 @@
         <!-- Device FCC equipment id -->
         <Preference
             android:key="fcc_equipment_id"
-            android:order="21"
+            android:order="23"
             android:title="@string/fcc_equipment_id"
             android:summary="@string/summary_placeholder"/>
     </id.my.atigaproject.atigasettings.deviceinfo.aboutphone.AboutInfoCardPreference>
