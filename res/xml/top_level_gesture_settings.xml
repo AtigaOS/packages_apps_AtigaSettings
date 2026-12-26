@@ -15,8 +15,15 @@
      limitations under the License.
 -->
 <PreferenceScreen
-    android:title="@string/atiga_gesture_title"
+    android:title="@string/atiga_gestures_title"
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:settings="http://schemas.android.com/apk/res/com.android.settings">
+
+    <SwitchPreference
+        android:key="swipe_to_screenshot"
+        android:title="@string/atiga_swipe_to_screenshot_title"
+        android:summary="@string/atiga_swipe_to_screenshot_summary"
+        android:defaultValue="false"
+        android:persistent="false" />
 
 </PreferenceScreen>
