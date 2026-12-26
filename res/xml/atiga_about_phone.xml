@@ -117,25 +117,32 @@
             settings:controller="com.android.settings.deviceinfo.firmwareversion.BasebandVersionPreferenceController"/>
     </id.my.atigaproject.atigasettings.deviceinfo.aboutphone.AboutInfoCardPreference>
 
-    <!-- Total RAM -->
-    <id.my.atigaproject.atigasettings.deviceinfo.aboutphone.AboutStatPreference
-        android:key="atiga_total_ram"
+    <!-- RAM & internal storage card -->
+    <id.my.atigaproject.atigasettings.deviceinfo.aboutphone.AboutStatsCardPreference
+        android:key="atiga_about_stats_card"
         android:order="10"
-        android:icon="@drawable/ic_settings_memory"
-        android:title="@string/atiga_total_ram_title"
-        android:summary="@string/summary_placeholder"
-        android:selectable="false"
-        settings:controller="id.my.atigaproject.atigasettings.deviceinfo.TotalRamPreferenceController"/>
+        android:selectable="false">
 
-    <!-- Total internal storage -->
-    <id.my.atigaproject.atigasettings.deviceinfo.aboutphone.AboutStatPreference
-        android:key="atiga_total_storage"
-        android:order="11"
-        android:icon="@drawable/ic_storage"
-        android:title="@string/atiga_total_storage_title"
-        android:summary="@string/summary_placeholder"
-        android:selectable="false"
-        settings:controller="id.my.atigaproject.atigasettings.deviceinfo.TotalStoragePreferenceController"/>
+        <!-- Total RAM -->
+        <Preference
+            android:key="atiga_total_ram"
+            android:order="10"
+            android:icon="@drawable/ic_settings_memory"
+            android:title="@string/atiga_total_ram_title"
+            android:summary="@string/summary_placeholder"
+            android:selectable="false"
+            settings:controller="id.my.atigaproject.atigasettings.deviceinfo.TotalRamPreferenceController"/>
+
+        <!-- Total internal storage -->
+        <Preference
+            android:key="atiga_total_storage"
+            android:order="11"
+            android:icon="@drawable/ic_storage"
+            android:title="@string/atiga_total_storage_title"
+            android:summary="@string/summary_placeholder"
+            android:selectable="false"
+            settings:controller="id.my.atigaproject.atigasettings.deviceinfo.TotalStoragePreferenceController"/>
+    </id.my.atigaproject.atigasettings.deviceinfo.aboutphone.AboutStatsCardPreference>
 
     <!-- Legal & device info card -->
     <id.my.atigaproject.atigasettings.deviceinfo.aboutphone.AboutInfoCardPreference
