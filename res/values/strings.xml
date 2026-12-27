@@ -118,4 +118,11 @@
     <string name="atiga_power_menu_advanced_restart_title">Advanced restart</string>
     <string name="atiga_power_menu_advanced_restart_summary">When unlocked, include options in the power menu for restarting into recovery or bootloader</string>
     <string name="atiga_power_menu_bug_report_disabled">Bug reporting is disabled in development settings</string>
+
+    <!-- Homepage categories -->
+    <string name="atiga_homepage_category_network">Network &amp; internet</string>
+    <string name="atiga_homepage_category_device">Device</string>
+    <string name="atiga_homepage_category_privacy">Privacy &amp; security</string>
+    <string name="atiga_homepage_category_accounts">Accounts &amp; accessibility</string>
+    <string name="atiga_homepage_category_system">System</string>
 </resources>
