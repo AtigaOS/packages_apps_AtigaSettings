@@ -121,6 +121,12 @@ public class HomepageCardPreference extends PreferenceGroup {
         final boolean clickable = preference.isSelectable() && preference.isEnabled();
         final ImageView chevronView = (ImageView) row.findViewById(R.id.atiga_home_chevron);
         chevronView.setVisibility(clickable ? View.VISIBLE : View.GONE);
+        MonetStyle.styleIcon(chevronView, themed, fg);
+
+        final View divider = row.findViewById(R.id.atiga_home_divider);
+        divider.setBackgroundColor(themed
+                ? ((fg & 0x00FFFFFF) | 0x1F000000)
+                : 0x1FFFFFFF);
 
         final View content = row.findViewById(R.id.atiga_home_row);
         content.setEnabled(preference.isEnabled());
