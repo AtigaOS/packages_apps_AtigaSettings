@@ -47,6 +47,7 @@ import com.android.settingslib.widget.LayoutPreference;
 
 import id.my.atigaproject.atigasettings.deviceinfo.UptimePreferenceController;
 import id.my.atigaproject.atigasettings.deviceinfo.simstatus.SimStatusPreferenceController;
+import id.my.atigaproject.atigasettings.util.MonetController;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -59,7 +60,10 @@ public class MyDeviceInfoFragment extends DashboardFragment
     private static final String LOG_TAG = "AtigaAboutPhone";
     private static final String KEY_MY_DEVICE_INFO_HEADER = "my_device_info_header";
     private static final String KEY_ABOUT_HEADER = "atiga_about_header";
+    private static final String KEY_ABOUT_VERSIONS = "atiga_about_versions";
     private static final String KEY_ABOUT_INFO_CARD = "atiga_about_info_card";
+    private static final String KEY_ABOUT_STATS_CARD = "atiga_about_stats_card";
+    private static final String KEY_ABOUT_LEGAL_CARD = "atiga_about_legal_card";
     private static final String KEY_ABOUT_UPTIME_CARD = "atiga_about_uptime_card";
 
     private static final String PROP_VERSION = "id.my.atigaos.version";
@@ -67,6 +71,7 @@ public class MyDeviceInfoFragment extends DashboardFragment
     private static final Pattern VERSION_RELEASE_PATTERN = Pattern.compile("_r(\\d+)$");
 
     private BuildNumberPreferenceController mBuildNumberPreferenceController;
+    private final Runnable mMonetListener = this::refreshAboutInfoCard;
 
     @Override
     public int getMetricsCategory() {
@@ -91,6 +96,15 @@ public class MyDeviceInfoFragment extends DashboardFragment
         super.onStart();
         initHeader();
         updateAboutHeader();
+        MonetController.get(getContext()).addListener(mMonetListener);
+    }
+
+    @Override
+    public void onStop() {
+        if (getContext() != null) {
+            MonetController.get(getContext()).removeListener(mMonetListener);
+        }
+        super.onStop();
     }
 
     @Override
@@ -224,9 +238,21 @@ public class MyDeviceInfoFragment extends DashboardFragment
         if (screen == null) {
             return;
         }
+        final AboutVersionsPreference versions = screen.findPreference(KEY_ABOUT_VERSIONS);
+        if (versions != null) {
+            versions.refresh();
+        }
+        final AboutStatsCardPreference statsCard = screen.findPreference(KEY_ABOUT_STATS_CARD);
+        if (statsCard != null) {
+            statsCard.refresh();
+        }
         final AboutInfoCardPreference infoCard = screen.findPreference(KEY_ABOUT_INFO_CARD);
         if (infoCard != null) {
             infoCard.refresh();
+        }
+        final AboutInfoCardPreference legalCard = screen.findPreference(KEY_ABOUT_LEGAL_CARD);
+        if (legalCard != null) {
+            legalCard.refresh();
         }
         final AboutInfoCardPreference uptimeCard = screen.findPreference(KEY_ABOUT_UPTIME_CARD);
         if (uptimeCard != null) {

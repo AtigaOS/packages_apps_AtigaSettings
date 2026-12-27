@@ -24,6 +24,7 @@ import android.text.TextUtils;
 import android.util.AttributeSet;
 import android.util.Log;
 import android.view.View;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.preference.Preference;
@@ -31,6 +32,8 @@ import androidx.preference.PreferenceViewHolder;
 
 import com.android.settings.R;
 import com.android.settingslib.DeviceInfoUtils;
+
+import id.my.atigaproject.atigasettings.util.MonetController;
 
 public class AboutVersionsPreference extends Preference {
 
@@ -72,5 +75,26 @@ public class AboutVersionsPreference extends Preference {
                 context.startActivity(intent);
             });
         }
+
+        final MonetController monet = MonetController.get(context);
+        final boolean themed = monet.isThemedIconsEnabled();
+        final int[] colors = monet.getColors();
+        final int fg = colors[1];
+        MonetStyle.styleCard(holder.findViewById(R.id.atiga_about_versions_root),
+                holder.findViewById(R.id.atiga_about_versions_card), themed, colors[0]);
+        MonetStyle.styleIcon((ImageView) holder.findViewById(R.id.atiga_about_firmware_icon),
+                themed, fg);
+        MonetStyle.styleIcon((ImageView) holder.findViewById(R.id.atiga_about_security_icon),
+                themed, fg);
+        MonetStyle.stylePrimaryText(
+                (TextView) holder.findViewById(R.id.atiga_about_firmware_title), themed, fg);
+        MonetStyle.stylePrimaryText(
+                (TextView) holder.findViewById(R.id.atiga_about_security_title), themed, fg);
+        MonetStyle.styleSecondaryText(firmwareSummary, themed, fg);
+        MonetStyle.styleSecondaryText(securitySummary, themed, fg);
+    }
+
+    public void refresh() {
+        notifyChanged();
     }
 }

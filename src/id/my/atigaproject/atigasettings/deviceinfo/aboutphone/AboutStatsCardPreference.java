@@ -32,6 +32,8 @@ import androidx.preference.PreferenceViewHolder;
 
 import com.android.settings.R;
 
+import id.my.atigaproject.atigasettings.util.MonetController;
+
 public class AboutStatsCardPreference extends PreferenceGroup {
 
     public AboutStatsCardPreference(Context context, AttributeSet attrs) {
@@ -54,6 +56,9 @@ public class AboutStatsCardPreference extends PreferenceGroup {
         if (rows == null) {
             return;
         }
+        final MonetController monet = MonetController.get(getContext());
+        MonetStyle.styleCard(holder.findViewById(R.id.atiga_about_stats_card_root), rows,
+                monet.isThemedIconsEnabled(), monet.getColors()[0]);
         rows.removeAllViews();
 
         final LayoutInflater inflater = LayoutInflater.from(getContext());
@@ -81,6 +86,10 @@ public class AboutStatsCardPreference extends PreferenceGroup {
     }
 
     private void bindItem(View item, Preference preference) {
+        final MonetController monet = MonetController.get(getContext());
+        final boolean themed = monet.isThemedIconsEnabled();
+        final int fg = monet.getColors()[1];
+
         final ImageView iconView = (ImageView) item.findViewById(
                 R.id.atiga_about_stats_icon);
         final Drawable icon = preference.getIcon();
@@ -90,10 +99,12 @@ public class AboutStatsCardPreference extends PreferenceGroup {
         } else {
             iconView.setVisibility(View.GONE);
         }
+        MonetStyle.styleIcon(iconView, themed, fg);
 
         final TextView titleView = (TextView) item.findViewById(
                 R.id.atiga_about_stats_title);
         titleView.setText(preference.getTitle());
+        MonetStyle.stylePrimaryText(titleView, themed, fg);
 
         final TextView summaryView = (TextView) item.findViewById(
                 R.id.atiga_about_stats_summary);
@@ -104,5 +115,10 @@ public class AboutStatsCardPreference extends PreferenceGroup {
             summaryView.setText(summary);
             summaryView.setVisibility(View.VISIBLE);
         }
+        MonetStyle.styleSecondaryText(summaryView, themed, fg);
+    }
+
+    public void refresh() {
+        notifyChanged();
     }
 }

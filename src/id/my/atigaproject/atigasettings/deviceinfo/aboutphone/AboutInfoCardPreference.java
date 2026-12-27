@@ -34,6 +34,8 @@ import androidx.preference.PreferenceViewHolder;
 
 import com.android.settings.R;
 
+import id.my.atigaproject.atigasettings.util.MonetController;
+
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Set;
@@ -69,6 +71,9 @@ public class AboutInfoCardPreference extends PreferenceGroup {
         if (rows == null) {
             return;
         }
+        final MonetController monet = MonetController.get(getContext());
+        MonetStyle.styleCard(holder.findViewById(R.id.atiga_about_info_card_root), rows,
+                monet.isThemedIconsEnabled(), monet.getColors()[0]);
         rows.removeAllViews();
 
         int visibleCount = 0;
@@ -96,6 +101,10 @@ public class AboutInfoCardPreference extends PreferenceGroup {
     }
 
     private void bindRow(View row, Preference preference) {
+        final MonetController monet = MonetController.get(getContext());
+        final boolean themed = monet.isThemedIconsEnabled();
+        final int fg = monet.getColors()[1];
+
         final Drawable icon = preference.getIcon();
         final ImageView iconView = (ImageView) row.findViewById(R.id.atiga_info_icon);
         if (icon != null) {
@@ -104,15 +113,18 @@ public class AboutInfoCardPreference extends PreferenceGroup {
         } else {
             iconView.setVisibility(View.GONE);
         }
+        MonetStyle.styleIcon(iconView, themed, fg);
 
         final TextView titleView = (TextView) row.findViewById(R.id.atiga_info_title);
         titleView.setText(preference.getTitle());
+        MonetStyle.stylePrimaryText(titleView, themed, fg);
 
         final String key = preference.getKey();
         final boolean showChevron = key != null
                 && (CHEVRON_KEYS.contains(key) || key.startsWith("sim_status"));
         final TextView summaryView = (TextView) row.findViewById(R.id.atiga_info_summary);
         final ImageView chevronView = (ImageView) row.findViewById(R.id.atiga_info_chevron);
+        MonetStyle.styleSecondaryText(summaryView, themed, fg);
         final CharSequence summary = preference.getSummary();
         if (showChevron) {
             chevronView.setVisibility(View.VISIBLE);
