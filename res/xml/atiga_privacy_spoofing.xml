@@ -25,10 +25,9 @@
         android:summary="@string/atiga_pixel_props_summary"
         android:defaultValue="true" />
 
-    <ListPreference
+    <Preference
         android:key="atiga_pixel_props_json"
         android:title="@string/atiga_pixel_props_json_title"
-        android:summary="@string/atiga_pixel_props_json_summary"
-        android:persistent="false" />
+        android:summary="@string/atiga_pixel_props_json_summary" />
 
 </PreferenceScreen>
