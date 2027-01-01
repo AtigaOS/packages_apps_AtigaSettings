@@ -26,7 +26,7 @@ import android.util.Log;
 
 import androidx.appcompat.app.AlertDialog;
 
-import com.android.internal.util.halcyon.PixelDeviceRepository;
+import com.android.internal.util.atiga.PixelDeviceRepository;
 import com.android.settings.R;
 
 import org.json.JSONArray;

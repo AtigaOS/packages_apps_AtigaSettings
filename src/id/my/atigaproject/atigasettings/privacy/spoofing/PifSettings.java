@@ -30,7 +30,7 @@ import androidx.preference.PreferenceCategory;
 import androidx.preference.SwitchPreference;
 
 import com.android.internal.logging.nano.MetricsProto;
-import com.android.internal.util.halcyon.PixelDeviceRepository;
+import com.android.internal.util.atiga.PixelDeviceRepository;
 import com.android.settings.R;
 import com.android.settings.SettingsPreferenceFragment;
 
