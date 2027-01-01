@@ -16,74 +16,14 @@
 -->
 <PreferenceScreen
     xmlns:android="http://schemas.android.com/apk/res/android"
-    android:key="pif_settings_screen"
+    xmlns:settings="http://schemas.android.com/apk/res/com.android.settings"
     android:title="@string/atiga_privacy_spoofing_title">
 
-    <Preference
-        android:key="pif_status"
+    <id.my.atigaproject.atigasettings.privacy.spoofing.AtigaSwitchPreference
+        android:key="spoof_pif_enabled"
         android:title="@string/atiga_play_integrity_fix_title"
-        android:summary="@string/atiga_pif_no_config"
-        android:persistent="false"
-        android:selectable="false" />
-
-    <Preference
-        android:key="pif_fetch"
-        android:title="@string/atiga_pif_fetch"
+        android:summary="@string/atiga_play_integrity_fix_summary"
+        android:fragment="id.my.atigaproject.atigasettings.privacy.spoofing.PifSettings"
         android:persistent="false" />
-
-    <Preference
-        android:key="pif_import"
-        android:title="@string/atiga_pif_import"
-        android:persistent="false" />
-
-    <Preference
-        android:key="pif_delete"
-        android:title="@string/atiga_pif_delete"
-        android:persistent="false" />
-
-    <PreferenceCategory
-        android:key="pif_advanced"
-        android:title="@string/atiga_pif_advanced">
-
-        <SwitchPreference
-            android:key="spoofBuild"
-            android:title="@string/atiga_pif_spoof_build_title"
-            android:summary="@string/atiga_pif_spoof_build_summary"
-            android:persistent="false" />
-
-        <SwitchPreference
-            android:key="spoofProps"
-            android:title="@string/atiga_pif_spoof_props_title"
-            android:summary="@string/atiga_pif_spoof_props_summary"
-            android:persistent="false" />
-
-        <SwitchPreference
-            android:key="spoofProvider"
-            android:title="@string/atiga_pif_spoof_provider_title"
-            android:summary="@string/atiga_pif_spoof_provider_summary"
-            android:persistent="false" />
-
-        <SwitchPreference
-            android:key="spoofSignature"
-            android:title="@string/atiga_pif_spoof_signature_title"
-            android:summary="@string/atiga_pif_spoof_signature_summary"
-            android:persistent="false" />
-
-        <SwitchPreference
-            android:key="spoofVendingFinger"
-            android:title="@string/atiga_pif_vending_finger_title"
-            android:summary="@string/atiga_pif_vending_finger_summary"
-            android:persistent="false" />
-
-        <SwitchPreference
-            android:key="spoofVendingSdk"
-            android:title="@string/atiga_pif_vending_sdk_title"
-            android:summary="@string/atiga_pif_vending_sdk_summary"
-            android:persistent="false" />
-    </PreferenceCategory>
-
-    <PreferenceCategory
-        android:key="pif_fields"
-        android:title="@string/atiga_pif_fields" />
 
 </PreferenceScreen>

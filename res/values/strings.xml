@@ -38,6 +38,7 @@
     <string name="atiga_privacy_spoofing_title">Device Spoofing</string>
     <string name="atiga_privacy_spoofing_summary">Customize device identity and spoof device properties.</string>
     <string name="atiga_play_integrity_fix_title">Play Integrity Fix</string>
+    <string name="atiga_play_integrity_fix_summary">Fingerprint and build fields served to DroidGuard</string>
     <string name="atiga_pif_no_config">No configuration</string>
     <string name="atiga_pif_active_model">Active: <xliff:g id="model" example="Pixel 6a">%1$s</xliff:g></string>
     <string name="atiga_pif_fetch">Fetch Pixel fingerprint</string>
