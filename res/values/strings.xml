@@ -37,12 +37,42 @@
     <string name="atiga_privacy_summary">Customize your privacy preferences and controls.</string>
     <string name="atiga_privacy_spoofing_title">Device Spoofing</string>
     <string name="atiga_privacy_spoofing_summary">Customize device identity and spoof device properties.</string>
-    <string name="atiga_pixel_props_title">Pixel device spoofing</string>
-    <string name="atiga_pixel_props_summary">Spoof device identity as Pixel for supported Google apps</string>
-    <string name="atiga_pixel_props_json_title">Spoofing JSON</string>
-    <string name="atiga_pixel_props_json_summary">Import the JSON file used for device spoofing</string>
-    <string name="atiga_pixel_props_json_import_failed">Failed to import JSON file</string>
-    <string name="atiga_pixel_props_json_invalid">Please select a valid .json file</string>
+    <string name="atiga_play_integrity_fix_title">Play Integrity Fix</string>
+    <string name="atiga_pif_no_config">No configuration</string>
+    <string name="atiga_pif_active_model">Active: <xliff:g id="model" example="Pixel 6a">%1$s</xliff:g></string>
+    <string name="atiga_pif_fetch">Fetch Pixel fingerprint</string>
+    <string name="atiga_pif_import">Import configuration</string>
+    <string name="atiga_pif_delete">Delete configuration</string>
+    <string name="atiga_pif_delete_title">Delete configuration?</string>
+    <string name="atiga_pif_delete_message">The saved fingerprint is removed.</string>
+    <string name="atiga_pif_imported">Configuration imported</string>
+    <string name="atiga_pif_fetched_model">Fetched fingerprint for <xliff:g id="model" example="Pixel 6a">%1$s</xliff:g></string>
+    <string name="atiga_pif_wipe_playstore_title">Clear Play Store data?</string>
+    <string name="atiga_pif_wipe_playstore_message">Applying this fingerprint works best with a fresh Play Store session. Clear Play Store app data now? This signs you out and clears its local cache and download queue.</string>
+    <string name="atiga_pif_wipe_confirm">Clear data</string>
+    <string name="atiga_pif_failed">Failed: <xliff:g id="error" example="timeout">%1$s</xliff:g></string>
+    <string name="atiga_pif_invalid_fingerprint">Invalid fingerprint format</string>
+    <string name="atiga_pif_no_devices">No devices found</string>
+    <string name="atiga_pif_select_device">Select device</string>
+    <string name="atiga_pif_recommended">Recommended</string>
+    <string name="atiga_pif_advanced">Advanced spoofing</string>
+    <string name="atiga_pif_spoof_build_title">Spoof build fields</string>
+    <string name="atiga_pif_spoof_build_summary">Present the fingerprint Build fields to DroidGuard</string>
+    <string name="atiga_pif_spoof_props_title">Spoof system properties</string>
+    <string name="atiga_pif_spoof_props_summary">Present the fingerprint build id, patch, and product identity to DroidGuard</string>
+    <string name="atiga_pif_spoof_provider_title">Spoof keystore provider</string>
+    <string name="atiga_pif_spoof_provider_summary">Fail DroidGuard certificate-chain requests. Leave off when a keybox is in use</string>
+    <string name="atiga_pif_spoof_signature_title">Spoof ROM signature</string>
+    <string name="atiga_pif_spoof_signature_summary">Experimental signature presented to DroidGuard</string>
+    <string name="atiga_pif_vending_finger_title">Play Store fingerprint</string>
+    <string name="atiga_pif_vending_finger_summary">Also present the fingerprint to the Play Store. Leave off unless you need it</string>
+    <string name="atiga_pif_vending_finger_custom">Custom Play Store fingerprint: <xliff:g id="fingerprint" example="google/bluejay/...">%1$s</xliff:g></string>
+    <string name="atiga_pif_vending_sdk_title">Spoof Play Store SDK</string>
+    <string name="atiga_pif_vending_sdk_summary">Present SDK 32 to the Play Store. Never raised above the real SDK. Leave off unless testing</string>
+    <string name="atiga_pif_fields">Fingerprint fields</string>
+    <string name="atiga_pif_edit_value">Edit <xliff:g id="field" example="MODEL">%1$s</xliff:g></string>
+    <string name="atiga_pif_value_empty">Value cannot be empty</string>
+    <string name="atiga_pif_value_integer">Must be an integer</string>
 
     <!-- Total RAM / storage -->
     <string name="atiga_total_ram_title">RAM</string>

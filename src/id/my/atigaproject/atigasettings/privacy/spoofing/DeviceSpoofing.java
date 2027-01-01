@@ -16,197 +16,346 @@
 package id.my.atigaproject.atigasettings.privacy.spoofing;
 
 import android.app.Activity;
-import android.app.ActivityManager;
-import android.content.Context;
+import android.content.ContentResolver;
 import android.content.Intent;
-import android.database.Cursor;
 import android.net.Uri;
 import android.os.Bundle;
-import android.os.SystemProperties;
-import android.provider.OpenableColumns;
-import android.util.Log;
+import android.provider.Settings;
+import android.widget.EditText;
 import android.widget.Toast;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.preference.Preference;
+import androidx.preference.PreferenceCategory;
 import androidx.preference.SwitchPreference;
 
 import com.android.internal.logging.nano.MetricsProto;
-import com.android.internal.util.atiga.PixelPropsUtils;
+import com.android.internal.util.halcyon.PixelDeviceRepository;
 import com.android.settings.R;
 import com.android.settings.SettingsPreferenceFragment;
 
-import java.io.File;
-import java.io.FileOutputStream;
-import java.io.InputStream;
-import java.io.OutputStream;
+import org.json.JSONException;
+import org.json.JSONObject;
+
+import java.nio.charset.StandardCharsets;
 import java.util.List;
-import java.util.Locale;
 
 public class DeviceSpoofing extends SettingsPreferenceFragment {
 
-    private static final String TAG = DeviceSpoofing.class.getSimpleName();
-    private static final String PIXEL_PROPS_PROP = "persist.sys.atiga.pixelprops";
-    private static final String PIXEL_PROPS_JSON_PROP = "persist.sys.atiga.pixelprops.json";
-    private static final String PROPS_JSON_DIR = "/data/spoofing";
-    private static final String PROPS_JSON_DEFAULT = "props.json";
-    private static final String KEY_PIXEL_PROPS = "atiga_pixel_props";
-    private static final String KEY_PIXEL_PROPS_JSON = "atiga_pixel_props_json";
-    private static final int REQUEST_IMPORT_JSON = 1001;
+    private static final String TAG = "DeviceSpoofing";
+    private static final String[] FLAGS = {
+            "spoofBuild", "spoofProps", "spoofProvider", "spoofSignature",
+    };
+    private static final boolean[] FLAG_DEFAULTS = {true, true, false, false};
+    private static final String[] FIELDS = {
+            "MODEL", "MANUFACTURER", "BRAND", "PRODUCT", "DEVICE",
+            "FINGERPRINT", "SECURITY_PATCH", "ID", "RELEASE", "DEVICE_INITIAL_SDK_INT",
+    };
+    private static final int REQUEST_IMPORT_PIF = 1001;
 
-    private SwitchPreference mPixelPropsToggle;
-    private Preference mJsonPref;
+    private boolean mFetching;
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-
         addPreferencesFromResource(R.xml.atiga_privacy_spoofing);
 
-        mPixelPropsToggle = (SwitchPreference) findPreference(KEY_PIXEL_PROPS);
-        if (mPixelPropsToggle != null) {
-            mPixelPropsToggle.setChecked(
-                    SystemProperties.getBoolean(PIXEL_PROPS_PROP, true));
-            mPixelPropsToggle.setOnPreferenceChangeListener((preference, newValue) -> {
-                SystemProperties.set(PIXEL_PROPS_PROP, (Boolean) newValue ? "1" : "0");
-                forceStopSpoofedApps();
+        Preference fetch = findPreference("pif_fetch");
+        if (fetch != null) {
+            fetch.setOnPreferenceClickListener(p -> {
+                fetchProfiles();
                 return true;
             });
         }
-
-        mJsonPref = findPreference(KEY_PIXEL_PROPS_JSON);
-        if (mJsonPref != null) {
-            final String selected = SystemProperties.get(
-                    PIXEL_PROPS_JSON_PROP, PROPS_JSON_DEFAULT);
-            mJsonPref.setSummary(selected);
-            mJsonPref.setOnPreferenceClickListener(preference -> {
+        Preference importPref = findPreference("pif_import");
+        if (importPref != null) {
+            importPref.setOnPreferenceClickListener(p -> {
                 final Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
                 intent.addCategory(Intent.CATEGORY_OPENABLE);
                 intent.setType("*/*");
-                startActivityForResult(intent, REQUEST_IMPORT_JSON);
+                intent.putExtra(Intent.EXTRA_MIME_TYPES,
+                        new String[] {"application/*", "text/*"});
+                startActivityForResult(intent, REQUEST_IMPORT_PIF);
                 return true;
             });
         }
+        Preference delete = findPreference("pif_delete");
+        if (delete != null) {
+            delete.setOnPreferenceClickListener(p -> {
+                confirmDelete();
+                return true;
+            });
+        }
+        for (String flag : FLAGS) {
+            SwitchPreference pref = (SwitchPreference) findPreference(flag);
+            if (pref == null) continue;
+            pref.setOnPreferenceChangeListener((p, value) -> {
+                writeFlag(flag, Boolean.TRUE.equals(value));
+                return true;
+            });
+        }
+        SwitchPreference finger = (SwitchPreference) findPreference("spoofVendingFinger");
+        if (finger != null) {
+            finger.setOnPreferenceChangeListener((p, value) -> {
+                writeRaw("spoofVendingFinger", Boolean.TRUE.equals(value) ? "1" : "0", false);
+                return true;
+            });
+        }
+        SwitchPreference sdk = (SwitchPreference) findPreference("spoofVendingSdk");
+        if (sdk != null) {
+            sdk.setOnPreferenceChangeListener((p, value) -> {
+                writeRaw("spoofVendingSdk", Boolean.TRUE.equals(value) ? "1" : "0", false);
+                return true;
+            });
+        }
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        refresh();
     }
 
     @Override
     public void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
-        if (requestCode == REQUEST_IMPORT_JSON && resultCode == Activity.RESULT_OK
+        if (requestCode == REQUEST_IMPORT_PIF && resultCode == Activity.RESULT_OK
                 && data != null && data.getData() != null) {
-            importJson(data.getData());
+            onImport(data.getData());
         }
     }
 
-    private void importJson(Uri uri) {
-        final Context context = getContext();
-        if (context == null) {
-            return;
+    private void refresh() {
+        if (!isAdded()) return;
+        JSONObject config = SpoofStore.readPif(requireContext().getContentResolver());
+        boolean hasConfig = config.length() > 0;
+        Preference status = findPreference("pif_status");
+        if (status != null) {
+            String model = config.optString("MODEL", "");
+            status.setSummary(model.isEmpty()
+                    ? getString(R.string.atiga_pif_no_config)
+                    : getString(R.string.atiga_pif_active_model, model));
         }
-        final String fileName = getJsonFileName(context, uri);
-        if (fileName == null) {
-            Toast.makeText(context, R.string.atiga_pixel_props_json_invalid,
-                    Toast.LENGTH_SHORT).show();
-            return;
+        for (int i = 0; i < FLAGS.length; i++) {
+            SwitchPreference pref = (SwitchPreference) findPreference(FLAGS[i]);
+            if (pref == null) continue;
+            pref.setEnabled(hasConfig);
+            pref.setChecked(SpoofStore.flagOn(config, FLAGS[i], FLAG_DEFAULTS[i]));
         }
-        final Activity activity = getActivity();
-        new Thread(() -> {
-            boolean success = false;
-            try (InputStream in = context.getContentResolver().openInputStream(uri)) {
-                if (in != null) {
-                    final File dir = new File(PROPS_JSON_DIR);
-                    if (!dir.exists()) {
-                        dir.mkdirs();
+        String finger = config.optString("spoofVendingFinger", "0");
+        SwitchPreference fingerPref = (SwitchPreference) findPreference("spoofVendingFinger");
+        if (fingerPref != null) {
+            fingerPref.setEnabled(hasConfig);
+            boolean custom = !finger.isEmpty() && !"0".equals(finger) && !"1".equals(finger)
+                    && !"true".equalsIgnoreCase(finger) && !"false".equalsIgnoreCase(finger);
+            fingerPref.setChecked(!"0".equals(finger) && !"false".equalsIgnoreCase(finger)
+                    && !finger.isEmpty());
+            fingerPref.setSummary(custom
+                    ? getString(R.string.atiga_pif_vending_finger_custom, finger)
+                    : getString(R.string.atiga_pif_vending_finger_summary));
+        }
+        SwitchPreference sdk = (SwitchPreference) findPreference("spoofVendingSdk");
+        if (sdk != null) {
+            sdk.setEnabled(hasConfig);
+            String value = config.optString("spoofVendingSdk", "0");
+            int parsed = 0;
+            try {
+                parsed = Integer.parseInt(value);
+            } catch (NumberFormatException ignored) {
+                parsed = "true".equalsIgnoreCase(value) ? 1 : 0;
+            }
+            sdk.setChecked(parsed > 0);
+        }
+        PreferenceCategory fields = (PreferenceCategory) findPreference("pif_fields");
+        if (fields == null) return;
+        fields.removeAll();
+        fields.setVisible(hasConfig);
+        if (!hasConfig) return;
+        for (String key : FIELDS) {
+            if (!config.has(key)) continue;
+            Preference row = new Preference(requireContext());
+            row.setKey("field_" + key);
+            row.setTitle(key);
+            row.setSummary(config.optString(key, ""));
+            row.setPersistent(false);
+            row.setOnPreferenceClickListener(p -> {
+                editField(key, config.optString(key, ""));
+                return true;
+            });
+            fields.addPreference(row);
+        }
+    }
+
+    private void writeFlag(String key, boolean on) {
+        writeRaw(key, on ? "1" : "0", false);
+    }
+
+    private void writeRaw(String key, String value, boolean manual) {
+        try {
+            SpoofStore.putPifField(requireContext().getContentResolver(), key, value, manual);
+            SpoofStore.stopGms(requireContext());
+        } catch (JSONException e) {
+            toast(getString(R.string.atiga_pif_failed, e.getMessage()));
+        }
+        refresh();
+    }
+
+    private void editField(String key, String current) {
+        EditText input = new EditText(requireContext());
+        input.setText(current);
+        int pad = (int) (16 * getResources().getDisplayMetrics().density);
+        input.setPadding(pad, pad, pad, pad);
+        new AlertDialog.Builder(requireContext())
+                .setTitle(getString(R.string.atiga_pif_edit_value, key))
+                .setView(input)
+                .setPositiveButton(android.R.string.ok, (d, w) -> {
+                    String value = input.getText().toString().trim();
+                    if (value.isEmpty()) {
+                        toast(getString(R.string.atiga_pif_value_empty));
+                        return;
                     }
-                    final File target = new File(dir, fileName);
-                    try (OutputStream out = new FileOutputStream(target)) {
-                        final byte[] buffer = new byte[4096];
-                        int read;
-                        while ((read = in.read(buffer)) != -1) {
-                            out.write(buffer, 0, read);
-                        }
+                    if (("DEVICE_INITIAL_SDK_INT".equals(key) || "SDK_INT".equals(key))
+                            && !value.matches("-?\\d+")) {
+                        toast(getString(R.string.atiga_pif_value_integer));
+                        return;
                     }
-                    success = true;
-                }
-            } catch (Exception e) {
-                Log.w(TAG, "Failed to import JSON file", e);
-            }
-            final boolean imported = success;
-            if (activity != null) {
-                activity.runOnUiThread(() -> onJsonImported(fileName, imported));
-            }
-        }).start();
+                    if ("FINGERPRINT".equals(key)
+                            && !PixelDeviceRepository.isValidFingerprint(value)) {
+                        toast(getString(R.string.atiga_pif_invalid_fingerprint));
+                        return;
+                    }
+                    writeRaw(key, value, true);
+                })
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
     }
 
-    private void onJsonImported(String fileName, boolean success) {
-        final Context context = getContext();
-        if (context == null) {
-            return;
-        }
-        if (!success) {
-            Toast.makeText(context, R.string.atiga_pixel_props_json_import_failed,
-                    Toast.LENGTH_SHORT).show();
-            return;
-        }
-        SystemProperties.set(PIXEL_PROPS_JSON_PROP, fileName);
-        if (mJsonPref != null) {
-            mJsonPref.setSummary(fileName);
-        }
-        forceStopSpoofedApps();
+    private void confirmDelete() {
+        new AlertDialog.Builder(requireContext())
+                .setTitle(R.string.atiga_pif_delete_title)
+                .setMessage(R.string.atiga_pif_delete_message)
+                .setPositiveButton(R.string.atiga_pif_delete, (d, w) -> {
+                    ContentResolver cr = requireContext().getContentResolver();
+                    SpoofStore.putString(cr, Settings.Secure.SPOOF_PIF_CONFIG, null);
+                    SpoofStore.stopGms(requireContext());
+                    refresh();
+                })
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
     }
 
-    private static String getJsonFileName(Context context, Uri uri) {
-        String name = null;
-        try (Cursor cursor = context.getContentResolver().query(uri,
-                new String[]{OpenableColumns.DISPLAY_NAME}, null, null, null)) {
-            if (cursor != null && cursor.moveToFirst()) {
-                final int index = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME);
-                if (index >= 0) {
-                    name = cursor.getString(index);
-                }
+    private void onImport(Uri uri) {
+        if (uri == null || !isAdded()) return;
+        try {
+            byte[] raw = SpoofStore.readUri(requireContext().getContentResolver(), uri);
+            String normalized = SpoofStore.normalizePif(new String(raw, StandardCharsets.UTF_8));
+            JSONObject json = new JSONObject(normalized);
+            String fp = json.optString("FINGERPRINT", "");
+            if (!fp.isEmpty() && !PixelDeviceRepository.isValidFingerprint(fp)) {
+                toast(getString(R.string.atiga_pif_invalid_fingerprint));
+                return;
             }
+            json.put("manually_imported", true);
+            ContentResolver cr = requireContext().getContentResolver();
+            SpoofStore.writePif(cr, json);
+            SpoofStore.stopGms(requireContext());
+            toast(getString(R.string.atiga_pif_imported));
+            SpoofStore.confirmClearPlayStore(requireContext(), R.string.atiga_pif_wipe_playstore_message);
+            refresh();
         } catch (Exception e) {
-            Log.w(TAG, "Failed to query display name", e);
+            toast(getString(R.string.atiga_pif_failed, e.getMessage()));
         }
-        if (name == null) {
-            name = uri.getLastPathSegment();
-            if (name != null) {
-                final int separator = Math.max(name.lastIndexOf('/'), name.lastIndexOf(':'));
-                if (separator >= 0) {
-                    name = name.substring(separator + 1);
-                }
-            }
-        }
-        if (name == null) {
-            return null;
-        }
-        name = new File(name).getName();
-        if (name.isEmpty() || !name.toLowerCase(Locale.US).endsWith(".json")) {
-            return null;
-        }
-        return name;
     }
 
-    private void forceStopSpoofedApps() {
-        final Context context = getContext();
-        if (context == null) {
-            return;
-        }
-        final ActivityManager am = context.getSystemService(ActivityManager.class);
-        if (am == null) {
-            return;
-        }
+    private void fetchProfiles() {
+        if (mFetching || !isAdded()) return;
+        mFetching = true;
+        Preference fetch = findPreference("pif_fetch");
+        if (fetch != null) fetch.setEnabled(false);
+        final android.content.Context context = requireContext();
         new Thread(() -> {
-            for (String pkg : PixelPropsUtils.getSpoofedPackages()) {
-                try {
-                    am.forceStopPackage(pkg);
-                } catch (Exception e) {
-                    Log.w(TAG, "Failed to force-stop " + pkg, e);
-                }
+            List<PixelDeviceRepository.PixelProfile> profiles = null;
+            Exception error = null;
+            try {
+                profiles = PixelDeviceRepository.getProfiles(context, true);
+            } catch (Exception e) {
+                error = e;
             }
-        }).start();
+            final List<PixelDeviceRepository.PixelProfile> result = profiles;
+            final Exception failure = error;
+            final Activity activity = getActivity();
+            if (activity == null) {
+                mFetching = false;
+                return;
+            }
+            activity.runOnUiThread(() -> {
+                if (failure != null) {
+                    mFetching = false;
+                    if (fetch != null) fetch.setEnabled(true);
+                    toast(getString(R.string.atiga_pif_failed,
+                            failure.getMessage() == null ? "error" : failure.getMessage()));
+                    return;
+                }
+                showProfiles(result);
+            });
+        }, "pif-fetch").start();
     }
 
-     @Override
+    private void showProfiles(List<PixelDeviceRepository.PixelProfile> profiles) {
+        mFetching = false;
+        Preference fetch = findPreference("pif_fetch");
+        if (fetch != null) fetch.setEnabled(true);
+        if (!isAdded()) return;
+        if (profiles == null || profiles.isEmpty()) {
+            toast(getString(R.string.atiga_pif_no_devices));
+            return;
+        }
+        String recommended = PixelDeviceRepository.getDefaultPifCodename(profiles);
+        String[] labels = new String[profiles.size()];
+        int checked = 0;
+        for (int i = 0; i < profiles.size(); i++) {
+            PixelDeviceRepository.PixelProfile profile = profiles.get(i);
+            String label = profile.model == null ? profile.codename : profile.model;
+            if (recommended.equals(profile.codename)) {
+                label = label + " — " + getString(R.string.atiga_pif_recommended);
+                checked = i;
+            }
+            labels[i] = label;
+        }
+        final int[] choice = {checked};
+        new AlertDialog.Builder(requireContext())
+                .setTitle(R.string.atiga_pif_select_device)
+                .setSingleChoiceItems(labels, checked, (d, which) -> choice[0] = which)
+                .setPositiveButton(android.R.string.ok,
+                        (d, w) -> applyProfile(profiles.get(choice[0])))
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
+    }
+
+    private void applyProfile(PixelDeviceRepository.PixelProfile profile) {
+        if (profile == null || !PixelDeviceRepository.isValidFingerprint(profile.fingerprint)) {
+            toast(getString(R.string.atiga_pif_invalid_fingerprint));
+            return;
+        }
+        try {
+            ContentResolver cr = requireContext().getContentResolver();
+            JSONObject json = SpoofStore.profileConfig(SpoofStore.readPif(cr), profile);
+            SpoofStore.writePif(cr, json);
+            SpoofStore.stopGms(requireContext());
+            toast(getString(R.string.atiga_pif_fetched_model, profile.model));
+            SpoofStore.confirmClearPlayStore(requireContext(), R.string.atiga_pif_wipe_playstore_message);
+            refresh();
+        } catch (JSONException e) {
+            toast(getString(R.string.atiga_pif_failed, e.getMessage()));
+        }
+    }
+
+    private void toast(String message) {
+        if (!isAdded()) return;
+        Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show();
+    }
+
+    @Override
     public int getMetricsCategory() {
         return MetricsProto.MetricsEvent.CUSTOM_SETTINGS;
     }
